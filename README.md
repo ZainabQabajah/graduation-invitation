@@ -1,6 +1,6 @@
 # دعوة تخرج · Graduation invitation
 
-دعوة متحركة لمناقشة مشروع تخرّج أرام الشحاتيت وزينة شاور وزينب قباجة، هندسة أنظمة الحاسوب، جامعة بوليتكنك فلسطين.
+دعوة متحركة لمناقشة مشروع تخرّج زينب قباجة وأرام الشحاتيت وزينة شاور، هندسة أنظمة الحاسوب، جامعة بوليتكنك فلسطين.
 
 An animated graduation invitation: a painted, swirling sky drawn on canvas, Arabic calligraphy, a countdown, and a small playable demo of **NeuroDrive**, our EEG-based brain-controlled car graduation project.
 
