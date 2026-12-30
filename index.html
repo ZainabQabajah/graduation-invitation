@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دعوة تخرج زينب</title>
-<meta name="claude:search" content="دعوة تخرج متحركة بخط عربي فوق سماء زرقاء ملتفة بضربات فرشاة على طريقة لوحات فان غوخ، تحتها بحر وساحة عشب تتحرك فيها سيارة لعبة مرسومة من فوق وتترك آثار عجلاتها. تعرض آية وقل رب زدني علما واسم الخريجة وتخصصها وموعد الحفل وعدا تنازليا وزرا للموقع على الخريطة. الضغط على السماء يرسل رمشات تلف السيارة يمينا أو يسارا أو ترجعها للخلف. Animated graduation invitation with painted swirling sky and Arabic calligraphy.">
+<meta name="claude:search" content="دعوة تخرج متحركة بخط عربي فوق سماء زرقاء ملتفة بضربات فرشاة على طريقة لوحات فان غوخ، تحتها بحر وساحة عشب تتحرك فيها سيارة لعبة مرسومة من فوق وتترك آثار عجلاتها. تعرض آية وقل رب زدني علما واسم الخريجة وتخصصها وموعد مناقشة المشروع وعدا تنازليا وزرا للموقع على الخريطة. الضغط على السماء يرسل رمشات تلف السيارة يمينا أو يسارا أو ترجعها للخلف. Animated graduation invitation with painted swirling sky and Arabic calligraphy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -37,7 +37,6 @@ dd{margin:0;font-weight:700}
 .count span{font-size:13px;color:var(--soft)}
 a.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:700}
 a.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-.note{margin:10px 0 0;font-size:13px;color:var(--soft)}
 </style>
 </head>
 <body>
@@ -48,16 +47,16 @@ a.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     <svg class="eeg" viewBox="0 0 64 160" preserveAspectRatio="none" aria-hidden="true">
       <path id="wave" fill="none" stroke="#10213a" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
     </svg>
-    <p class="lead">بقلبٍ ممتلئٍ بالحمد، أتشرّف بدعوتكم لمشاركتي فرحة تخرّجي</p>
+    <p class="lead">بقلبٍ ممتلئٍ بالحمد، أتشرّف بدعوتكم لحضور مناقشة مشروع تخرّجي</p>
     <p class="name">زينب قباجة</p>
     <p class="deg">بكالوريوس هندسة أنظمة الحاسوب · جامعة بوليتكنك فلسطين</p>
     <div class="spacer"></div>
     <p class="try">جرّبوا NeuroDrive، مشروع تخرّجي: كل ضغطة على السما «رمشة». رمشة وحدة بتلفّ السيارة يمين، رمشتين بتلفّها يسار، وثلاثة بترجّعها لورا. <b id="cmd" aria-live="polite"></b></p>
-    <section class="card" aria-label="تفاصيل الحفل">
+    <section class="card" aria-label="تفاصيل المناقشة">
       <dl>
-        <dt>اليوم</dt><dd>الخميس ١٥ تموز ٢٠٢٧</dd>
-        <dt>الساعة</dt><dd>الخامسة مساءً</dd>
-        <dt>المكان</dt><dd>جامعة بوليتكنك فلسطين، الخليل</dd>
+        <dt>اليوم</dt><dd>الأربعاء ٢٠ كانون الثاني ٢٠٢٧</dd>
+        <dt>الساعة</dt><dd>الثانية عشرة ظهرًا</dd>
+        <dt>المكان</dt><dd>مدرج بلال عمرو، جامعة بوليتكنك فلسطين، الخليل</dd>
       </dl>
       <div class="count" id="count">
         <div><b id="cd">–</b><span>يوم</span></div>
@@ -66,7 +65,6 @@ a.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
         <div><b id="cs">–</b><span>ثانية</span></div>
       </div>
       <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Palestine+Polytechnic+University+Hebron" target="_blank" rel="noopener">الموقع على الخريطة</a>
-      <p class="note">التاريخ والساعة مثال مؤقت لحين تأكيد موعد الحفل</p>
     </section>
   </div>
 </main>
@@ -250,7 +248,7 @@ scene.addEventListener('pointerdown',e=>{
 function loop(ms){const t=ms/1000;draw(t);eeg(t);requestAnimationFrame(loop)}
 
 const nf=new Intl.NumberFormat('ar-u-nu-arab');
-const target=new Date(2027,6,15,17,0,0);
+const target=new Date('2027-01-20T12:00:00+02:00') /* Palestine time, for guests abroad too */;
 const cells=['cd','ch','cm','cs'].map(id=>document.getElementById(id));
 function tick(){
   let s=Math.max(0,Math.floor((target-new Date())/1000));
