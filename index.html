@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دعوة تخرج زينب</title>
-<meta name="claude:search" content="دعوة تخرج متحركة بخط عربي فوق سماء زرقاء ملتفة بضربات فرشاة على طريقة لوحات فان غوخ، تحتها بحر وساحة عشب تتحرك فيها سيارة المشروع مرسومة من فوق وتترك آثار عجلاتها. تعرض آية وقل رب زدني علما واسم الخريجة وتخصصها وموعد مناقشة المشروع وعدا تنازليا وزرا للموقع على الخريطة. رأس مرسوم بأسلوب فان غوخ عليه أقطاب EEG يتحكم الزائر بوجهه: رمشتان لليمين وثلاث لليسار وإغماض طويل للمشي والوقوف ورفع الحواجب للرجوع. Animated graduation invitation with painted swirling sky and Arabic calligraphy.">
+<meta name="claude:search" content="دعوة تخرج متحركة بخط عربي فوق سماء زرقاء ملتفة بضربات فرشاة على طريقة لوحات فان غوخ، تحتها بحر وساحة عشب تتحرك فيها سيارة المشروع مرسومة من فوق وتترك آثار عجلاتها. تعرض آية وقل رب زدني علما واسم الخريجة وتخصصها وموعد مناقشة المشروع وعدا تنازليا وزرا للموقع على الخريطة، في شاشتين بحجم الجوال. رأس مرسوم بأسلوب فان غوخ عليه أقطاب EEG يتحكم الزائر بوجهه: رمشتان لليمين وثلاث لليسار وإغماض طويل للمشي والوقوف ورفع الحواجب للرجوع. Animated graduation invitation with painted swirling sky and Arabic calligraphy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -13,85 +13,90 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:#5b8ccb;color:var(--ink);font:17px/1.7 "Noto Naskh Arabic",Tahoma,serif;overflow-x:clip}
-.scene{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:clamp(28px,7vh,80px) 16px 0}
+html{scroll-snap-type:y proximity}
+.scene{position:relative}
 #sky{position:absolute;inset:0;width:100%;height:100%;display:block}
-.col{position:relative;width:100%;max-width:500px;display:flex;flex-direction:column;align-items:center;text-align:center;flex:1}
-h1{font:700 clamp(48px,13vw,92px)/1.3 "Aref Ruqaa",serif;margin:0}
-h1,.lead,.name,.deg{text-shadow:0 0 14px rgba(255,255,255,.8),0 0 3px rgba(255,255,255,.9)}
-svg.eeg{width:64px;height:clamp(80px,15vh,160px);display:block;overflow:visible;margin:4px 0 8px}
-.lead{margin:0;font-size:17px;max-width:30ch;font-weight:600}
-.name{font:700 clamp(42px,11vw,66px)/1.15 "Aref Ruqaa",serif;margin:.2em 0 .05em}
-.deg{margin:0;font-size:16px;font-weight:600}
-.spacer{flex:1;min-height:28px}
-.play{width:100%;margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;-webkit-tap-highlight-color:transparent}
-.play p{grid-column:1/-1;margin:0;padding:12px 16px;border-radius:14px;background:var(--paper);font-size:15px;line-height:1.65;font-weight:600}
-#head{width:100%;max-width:210px;aspect-ratio:200/240;justify-self:center;display:block;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.box{align-self:center;padding:12px;border-radius:10px;background:#2d2b72;box-shadow:inset 0 2px 0 #4a48a0,0 8px 18px rgba(16,33,58,.35)}
-.lcd{direction:ltr;text-align:left;margin:0;padding:8px 9px;border:4px solid #1d6b4a;border-radius:4px;background:#2348c9;color:#eef4ff;font:600 13px/1.5 "Courier New",monospace;white-space:nowrap;overflow:hidden}
+.poster,.drive{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;scroll-snap-align:start}
+.poster{padding:clamp(18px,5svh,56px) 18px 10px}
+h1,h2,.name{font-family:"Aref Ruqaa",serif;font-weight:700;margin:0}
+h1,h2,.lead,.name,.deg{text-shadow:0 0 14px rgba(255,255,255,.85),0 0 3px rgba(255,255,255,.9)}
+h1{font-size:clamp(40px,min(12.5vw,8.5svh),88px);line-height:1.35;animation:write 1.2s .1s ease-out both}
+svg.eeg{width:64px;flex:1 1 60px;min-height:56px;max-height:210px;display:block;overflow:visible;margin:2px 0 6px}
+.lead{margin:0;font-size:clamp(17px,4.8vw,21px);line-height:1.5;font-weight:600}
+.name{font-size:clamp(54px,min(19vw,11.5svh),120px);line-height:1.5;margin-top:-.12em;animation:write 1.1s .6s ease-out both}
+.deg{margin:0 0 clamp(12px,2.6svh,26px);font-size:16px;font-weight:600}
+@keyframes write{from{clip-path:inset(-30% -5% -30% 105%)}to{clip-path:inset(-30% -5% -30% -5%)}}
+.card{width:100%;max-width:440px;display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;background:var(--paper);border-radius:20px;box-shadow:0 14px 34px rgba(16,33,58,.24);text-align:start;overflow:hidden}
+.card p{margin:0}
+.day{align-self:stretch;display:flex;flex-direction:column;justify-content:center;padding:12px 18px;background:var(--blue);color:#fff;text-align:center;font-size:15px;font-weight:600;line-height:1.35}
+.day b{font:700 60px/1.05 "Noto Naskh Arabic",serif}
+.at{padding:12px 16px;line-height:1.55;font-size:16px}
+.at b{display:block;font-size:19px}
+.at span{display:block}
+.left{grid-column:1/-1;padding:9px 16px;border-top:2px dashed rgba(44,90,152,.35);text-align:center;font-weight:600;color:var(--blue)}
+.left bdi{font-variant-numeric:tabular-nums}
+.acts{width:100%;max-width:440px;display:flex;gap:10px;margin-top:12px}
+.acts>*{flex:1;display:flex;align-items:center;justify-content:center;min-height:50px;padding:4px 10px;border:0;border-radius:14px;font:700 17px/1.3 "Noto Naskh Arabic",Tahoma,serif;text-decoration:none;cursor:pointer;background:#fff;color:var(--blue);box-shadow:0 6px 16px rgba(16,33,58,.18)}
+.acts #go{flex:1.5;background:var(--red);color:#fff}
+.acts>*:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.drive{height:100svh;min-height:560px;padding:clamp(10px,2.4svh,28px) 14px max(12px,env(safe-area-inset-bottom));gap:8px;-webkit-tap-highlight-color:transparent}
+h2{font-size:clamp(25px,7.4vw,40px);line-height:1.4}
+.duo{width:100%;max-width:500px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+#head{-webkit-mask:linear-gradient(#000 86%,transparent);mask:linear-gradient(#000 86%,transparent);height:clamp(170px,31svh,290px);aspect-ratio:200/240;display:block;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.box{align-self:center;padding:10px;border-radius:12px;background:#2d2b72;box-shadow:inset 0 2px 0 #4a48a0,0 8px 18px rgba(16,33,58,.35)}
+.lcd{direction:ltr;text-align:left;padding:6px 8px;border:4px solid #1d6b4a;border-radius:4px;background:#2348c9;color:#eef4ff;font:600 13px/1.5 "Courier New",monospace;white-space:nowrap;overflow:hidden}
 .lcd span{display:block}
-.box svg{display:block;width:100%;height:50px;margin-top:8px;border-radius:4px;background:#17163f}
-.box output{display:block;min-height:3em;margin-top:6px;font-size:14px;line-height:1.5;font-weight:600;color:#fff}
-#keys{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-#keys button{min-height:50px;padding:6px 8px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:700 15px/1.35 "Noto Naskh Arabic",Tahoma,serif;box-shadow:0 3px 0 rgba(16,33,58,.3);cursor:pointer;touch-action:manipulation}
-#keys button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(16,33,58,.3)}
+.box svg{display:block;width:100%;height:clamp(40px,7svh,64px);margin-top:8px;border-radius:4px;background:#17163f}
+.field{width:100%;flex:1;min-height:180px}
+#keys{width:100%;max-width:500px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+#keys button{padding:8px 2px 7px;border:0;border-radius:14px;background:#fff;color:var(--ink);font:700 17px/1.25 "Noto Naskh Arabic",Tahoma,serif;box-shadow:0 4px 0 rgba(16,33,58,.35);cursor:pointer;touch-action:manipulation}
+#keys button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(16,33,58,.35)}
 #keys button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-#keys span{display:block;font-size:13px;font-weight:600;color:var(--blue)}
-.field{width:100%;height:clamp(240px,34vh,320px)}
-.card{width:100%;background:var(--paper);border-radius:18px;padding:20px;box-shadow:0 14px 34px rgba(16,33,58,.22)}
-dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;text-align:start}
-dt{color:var(--soft)}
-dd{margin:0;font-weight:700}
-.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:16px 0}
-.count div{background:#fff;border-radius:12px;padding:8px 4px}
-.count b{display:block;font:700 26px/1.25 "Noto Naskh Arabic",serif;color:var(--blue)}
-.count span{font-size:13px;color:var(--soft)}
-a.btn{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;background:var(--red);color:#fff;text-decoration:none;font-weight:700}
-a.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+#keys svg{display:block;width:100%;height:22px;margin-bottom:2px}
+#keys span{display:block;font-size:13px;font-weight:600;color:var(--soft)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+@media(prefers-reduced-motion:reduce){h1,.name{animation:none}}
 </style>
 </head>
 <body>
 <main class="scene">
   <canvas id="sky" aria-hidden="true"></canvas>
-  <div class="col">
+  <section class="poster">
     <h1>وَقُل رَّبِّ زِدْنِي عِلْمًا</h1>
     <svg class="eeg" viewBox="0 0 64 160" preserveAspectRatio="none" aria-hidden="true">
-      <path id="wave" fill="none" stroke="#10213a" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+      <path id="wave" fill="none" stroke="#10213a" stroke-width="1.8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
     </svg>
-    <p class="lead">بقلبٍ ممتلئٍ بالحمد، أتشرّف بدعوتكم لحضور مناقشة مشروع تخرّجي</p>
+    <p class="lead">بدعوكم على مناقشة مشروع تخرّجي</p>
     <p class="name">زينب قباجة</p>
-    <p class="deg">بكالوريوس هندسة أنظمة الحاسوب · جامعة بوليتكنك فلسطين</p>
-    <div class="spacer"></div>
-    <section class="card" aria-label="تفاصيل المناقشة">
-      <dl>
-        <dt>اليوم</dt><dd>الأربعاء ٢٠ كانون الثاني ٢٠٢٧</dd>
-        <dt>الساعة</dt><dd>الثانية عشرة ظهرًا</dd>
-        <dt>المكان</dt><dd>مدرج بلال عمرو، جامعة بوليتكنك فلسطين، الخليل</dd>
-      </dl>
-      <div class="count" id="count">
-        <div><b id="cd">–</b><span>يوم</span></div>
-        <div><b id="ch">–</b><span>ساعة</span></div>
-        <div><b id="cm">–</b><span>دقيقة</span></div>
-        <div><b id="cs">–</b><span>ثانية</span></div>
-      </div>
-      <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Palestine+Polytechnic+University+Hebron" target="_blank" rel="noopener">الموقع على الخريطة</a>
-    </section>
-    <section class="play" aria-label="تجربة NeuroDrive">
-      <p>جرّبوا مشروعي NeuroDrive: تحكّموا بوجهه، وإشارة دماغه بتسوق السيارة. اضغطوا على عيونه ليرمش، أو استعملوا الأزرار.</p>
+    <p class="deg">هندسة أنظمة الحاسوب</p>
+    <div class="card">
+      <p class="day"><b>٢٠</b>كانون الثاني<br>٢٠٢٧</p>
+      <p class="at"><b>الأربعاء، ١٢:٠٠ ظهرًا</b><span>مدرج بلال عمرو</span><span>جامعة بوليتكنك فلسطين</span></p>
+      <p class="left" id="left">الأربعاء ٢٠ كانون الثاني</p>
+    </div>
+    <div class="acts">
+      <button id="go">سوقوا سيارتي</button>
+      <a href="https://www.google.com/maps/search/?api=1&query=Palestine+Polytechnic+University+Hebron" target="_blank" rel="noopener">الموقع</a>
+    </div>
+  </section>
+  <section class="drive" id="drive" aria-label="تجربة NeuroDrive">
+    <h2>هو بيرمش، والسيارة بتمشي</h2>
+    <div class="duo">
       <div class="box">
         <div class="lcd" aria-hidden="true"><span id="l1">Car: FORWARD</span><span id="l2">Close eyes = GO</span></div>
         <svg viewBox="0 0 150 64" preserveAspectRatio="none" aria-hidden="true"><path id="trace" fill="none" stroke="#ffd84a" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
-        <output id="cmd">السيارة ماشية لقدّام</output>
       </div>
       <canvas id="head" role="img" aria-label="رأس مرسوم بأسلوب فان غوخ وعليه أقطاب EEG"></canvas>
-      <div id="keys">
-        <button id="two">رمشتين<span>يمين</span></button>
-        <button id="three">ثلاث رمشات<span>يسار</span></button>
-        <button id="long">تغميض طويل<span>امشي / وقّف</span></button>
-        <button id="brow">رفع الحواجب<span>لورا</span></button>
-      </div>
-    </section>
-  </div>
-  <div class="field"></div>
+    </div>
+    <div class="field"></div>
+    <div id="keys">
+      <button id="two"><svg viewBox="0 0 66 22" fill="none" stroke="#2c5a98" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M14 8Q22 16 30 8M17.2 13l-1.6 3M22 15v3.4M26.8 13l1.6 3M36 8Q44 16 52 8M39.2 13l-1.6 3M44 15v3.4M48.8 13l1.6 3"/></svg> يمين<span>رمشتين</span></button>
+      <button id="three"><svg viewBox="0 0 66 22" fill="none" stroke="#2c5a98" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 8Q12 16 20 8M7.2 13l-1.6 3M12 15v3.4M16.8 13l1.6 3M25 8Q33 16 41 8M28.2 13l-1.6 3M33 15v3.4M37.8 13l1.6 3M46 8Q54 16 62 8M49.2 13l-1.6 3M54 15v3.4M58.8 13l1.6 3"/></svg> يسار<span>٣ رمشات</span></button>
+      <button id="long"><svg viewBox="0 0 66 22" fill="none" stroke="#2c5a98" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 7Q33 24 54 7M20 14l-2.4 3.4M33 16.5v4M46 14l2.4 3.4"/></svg> امشي/وقّف<span>غمّض</span></button>
+      <button id="brow"><svg viewBox="0 0 66 22" fill="none" stroke="#2c5a98" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M17 5Q33 -3 49 5M19 14Q33 4 47 14Q33 23 19 14M33 12v3"/></svg> لورا<span>ارفع حواجبك</span></button>
+    </div>
+    <output id="cmd" class="sr"></output>
+  </section>
 </main>
 <script>
 {
@@ -148,6 +153,15 @@ function paint(){
     b.strokeStyle=rgb(c,.8);b.lineWidth=1.2+Math.random()*1.6;b.stroke();
   }
 
+  for(const [x,y,R] of [[W*.1,K*.05,26],[W*.93,K*.2,20],[W*.06,K*.3,17],[W*.92,K*.56,24],[W*.12,K*.62,15]]){
+    for(let i=0;i<R*9;i++){
+      const u=Math.random(),q=R*(.15+1.25*u),a=Math.random()*6.3,l=.35+.5*Math.random();
+      b.strokeStyle=rgb(mix([255,214,74],[250,244,214],u),.95-.55*u);b.lineWidth=1.6+Math.random()*1.6;
+      b.beginPath();b.arc(x,y,q,a,a+l);b.stroke();
+    }
+    b.fillStyle='#ffc933';b.beginPath();b.arc(x,y,R*.24,0,7);b.fill();
+  }
+
   b.fillStyle='#2e5f9c';b.fillRect(0,hz,W,H-hz);
   for(let i=0;i<W*(H-hz)/16;i++){
     const x=Math.random()*W,y=hz+Math.random()*(H-hz),l=6+Math.random()*14;
@@ -170,6 +184,12 @@ function paint(){
   for(let i=0;i<area/2600;i++){
     b.fillStyle=Math.random()<.6?'#fff8e6':'#ffd84a';
     b.beginPath();b.arc(Math.random()*W,GT+6+Math.random()*(H-GT-6),1.6+Math.random(),0,Math.PI*2);b.fill();
+  }
+  for(let i=0;i<area/5200;i++){
+    const x=Math.random()*W,y=GT+14+Math.random()*(H-GT-20),R=3.4+2.6*(y-GT)/(H-GT),c=['#e8412f','#fff6e2','#ffd23a','#6f8fe0'][Math.random()*4|0];
+    b.strokeStyle='#2f6224';b.lineWidth=1.6;b.beginPath();b.moveTo(x,y);b.lineTo(x+1.5,y+R*2.4);b.stroke();
+    b.strokeStyle=c;b.lineWidth=R*.75;for(let k=0;k<5;k++){const a=k*1.257+x;b.beginPath();b.moveTo(x+Math.cos(a)*R*.35,y+Math.sin(a)*R*.35);b.lineTo(x+Math.cos(a)*R,y+Math.sin(a)*R);b.stroke()}
+    b.fillStyle=c==='#ffd23a'?'#8a4a12':'#ffcf33';b.beginPath();b.arc(x,y,R*.35,0,7);b.fill();
   }
   b.strokeStyle='rgba(214,236,160,.6)';b.lineWidth=2;b.beginPath();b.moveTo(0,GT);b.lineTo(W,GT);b.stroke();
   // keep the car inside the field after a resize
@@ -421,12 +441,14 @@ function loop(ms){const t=ms/1000;draw(t);eeg(t);face(t);requestAnimationFrame(l
 
 const nf=new Intl.NumberFormat('ar-u-nu-arab');
 const target=new Date('2027-01-20T12:00:00+02:00') /* Palestine time, for guests abroad too */;
-const cells=['cd','ch','cm','cs'].map(id=>document.getElementById(id));
+const left=document.getElementById('left'),two=n=>nf.format(n).padStart(2,'٠');
 function tick(){
-  let s=Math.max(0,Math.floor((target-new Date())/1000));
-  const v=[Math.floor(s/86400),Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60];
-  cells.forEach((c,i)=>c.textContent=nf.format(v[i]));
+  const s=Math.floor((target-new Date())/1000);
+  if(s<=0){left.textContent='شكرًا لكل حدا كان معي';return}
+  const d=Math.floor(s/86400),days=d===0?'':d===1?'يوم و':d===2?'يومين و':nf.format(d)+(d<11?' أيام و':' يوم و');
+  left.innerHTML='باقي '+days+'<bdi dir="ltr">'+[Math.floor(s/3600)%24,Math.floor(s/60)%60,s%60].map(two).join(':')+'</bdi>';
 }
+document.getElementById('go').addEventListener('click',()=>document.getElementById('drive').scrollIntoView({behavior:still?'auto':'smooth'}));
 tick();setInterval(tick,1000);
 
 let timer=0;
