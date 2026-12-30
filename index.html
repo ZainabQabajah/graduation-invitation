@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>دعوة تخرج زينب</title>
-<meta name="claude:search" content="دعوة تخرج متحركة بخط عربي فوق سماء زرقاء ملتفة بضربات فرشاة على طريقة لوحات فان غوخ، تحتها بحر وساحة عشب تتحرك فيها سيارة لعبة مرسومة من فوق وتترك آثار عجلاتها. تعرض آية وقل رب زدني علما واسم الخريجة وتخصصها وموعد مناقشة المشروع وعدا تنازليا وزرا للموقع على الخريطة. الضغط على السماء يرسل رمشات تلف السيارة يمينا أو يسارا أو ترجعها للخلف. Animated graduation invitation with painted swirling sky and Arabic calligraphy.">
+<meta name="claude:search" content="دعوة تخرج متحركة بخط عربي فوق سماء زرقاء ملتفة بضربات فرشاة على طريقة لوحات فان غوخ، تحتها بحر وساحة عشب تتحرك فيها سيارة المشروع مرسومة من فوق وتترك آثار عجلاتها. تعرض آية وقل رب زدني علما واسم الخريجة وتخصصها وموعد مناقشة المشروع وعدا تنازليا وزرا للموقع على الخريطة. رأس مرسوم بأسلوب فان غوخ عليه أقطاب EEG يتحكم الزائر بوجهه: رمشتان لليمين وثلاث لليسار وإغماض طويل للمشي والوقوف ورفع الحواجب للرجوع. Animated graduation invitation with painted swirling sky and Arabic calligraphy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap" rel="stylesheet">
@@ -13,8 +13,8 @@
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:#5b8ccb;color:var(--ink);font:17px/1.7 "Noto Naskh Arabic",Tahoma,serif;overflow-x:clip}
-.scene{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:clamp(28px,7vh,80px) 16px max(20vh,140px)}
-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scene{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:clamp(28px,7vh,80px) 16px 0}
+#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
 .col{position:relative;width:100%;max-width:500px;display:flex;flex-direction:column;align-items:center;text-align:center;flex:1}
 h1{font:700 clamp(48px,13vw,92px)/1.3 "Aref Ruqaa",serif;margin:0}
 h1,.lead,.name,.deg{text-shadow:0 0 14px rgba(255,255,255,.8),0 0 3px rgba(255,255,255,.9)}
@@ -23,10 +23,20 @@ svg.eeg{width:64px;height:clamp(80px,15vh,160px);display:block;overflow:visible;
 .name{font:700 clamp(42px,11vw,66px)/1.15 "Aref Ruqaa",serif;margin:.2em 0 .05em}
 .deg{margin:0;font-size:16px;font-weight:600}
 .spacer{flex:1;min-height:28px}
-.scene{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
-.card{cursor:auto;user-select:text}
-.try{margin:0 0 12px;font-size:14px;line-height:1.6;font-weight:600;max-width:40ch;text-shadow:0 0 10px rgba(255,255,255,.9)}
-.try b{color:var(--red)}
+.play{width:100%;margin-top:26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;-webkit-tap-highlight-color:transparent}
+.play p{grid-column:1/-1;margin:0;padding:12px 16px;border-radius:14px;background:var(--paper);font-size:15px;line-height:1.65;font-weight:600}
+#head{width:100%;max-width:210px;aspect-ratio:200/240;justify-self:center;display:block;cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.box{align-self:center;padding:12px;border-radius:10px;background:#2d2b72;box-shadow:inset 0 2px 0 #4a48a0,0 8px 18px rgba(16,33,58,.35)}
+.lcd{direction:ltr;text-align:left;margin:0;padding:8px 9px;border:4px solid #1d6b4a;border-radius:4px;background:#2348c9;color:#eef4ff;font:600 13px/1.5 "Courier New",monospace;white-space:nowrap;overflow:hidden}
+.lcd span{display:block}
+.box svg{display:block;width:100%;height:50px;margin-top:8px;border-radius:4px;background:#17163f}
+.box output{display:block;min-height:3em;margin-top:6px;font-size:14px;line-height:1.5;font-weight:600;color:#fff}
+#keys{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#keys button{min-height:50px;padding:6px 8px;border:0;border-radius:12px;background:#fff;color:var(--ink);font:700 15px/1.35 "Noto Naskh Arabic",Tahoma,serif;box-shadow:0 3px 0 rgba(16,33,58,.3);cursor:pointer;touch-action:manipulation}
+#keys button:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(16,33,58,.3)}
+#keys button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#keys span{display:block;font-size:13px;font-weight:600;color:var(--blue)}
+.field{width:100%;height:clamp(240px,34vh,320px)}
 .card{width:100%;background:var(--paper);border-radius:18px;padding:20px;box-shadow:0 14px 34px rgba(16,33,58,.22)}
 dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:0;text-align:start}
 dt{color:var(--soft)}
@@ -51,7 +61,6 @@ a.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
     <p class="name">زينب قباجة</p>
     <p class="deg">بكالوريوس هندسة أنظمة الحاسوب · جامعة بوليتكنك فلسطين</p>
     <div class="spacer"></div>
-    <p class="try">جرّبوا NeuroDrive، مشروع تخرّجي: كل ضغطة على السما «رمشة». رمشة وحدة بتلفّ السيارة يمين، رمشتين بتلفّها يسار، وثلاثة بترجّعها لورا. <b id="cmd" aria-live="polite"></b></p>
     <section class="card" aria-label="تفاصيل المناقشة">
       <dl>
         <dt>اليوم</dt><dd>الأربعاء ٢٠ كانون الثاني ٢٠٢٧</dd>
@@ -66,7 +75,23 @@ a.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
       </div>
       <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Palestine+Polytechnic+University+Hebron" target="_blank" rel="noopener">الموقع على الخريطة</a>
     </section>
+    <section class="play" aria-label="تجربة NeuroDrive">
+      <p>جرّبوا مشروعي NeuroDrive: تحكّموا بوجهه، وإشارة دماغه بتسوق السيارة. اضغطوا على عيونه ليرمش، أو استعملوا الأزرار.</p>
+      <div class="box">
+        <div class="lcd" aria-hidden="true"><span id="l1">Car: FORWARD</span><span id="l2">Close eyes = GO</span></div>
+        <svg viewBox="0 0 150 64" preserveAspectRatio="none" aria-hidden="true"><path id="trace" fill="none" stroke="#ffd84a" stroke-width="1.6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg>
+        <output id="cmd">السيارة ماشية لقدّام</output>
+      </div>
+      <canvas id="head" role="img" aria-label="رأس مرسوم بأسلوب فان غوخ وعليه أقطاب EEG"></canvas>
+      <div id="keys">
+        <button id="two">رمشتين<span>يمين</span></button>
+        <button id="three">ثلاث رمشات<span>يسار</span></button>
+        <button id="long">تغميض طويل<span>امشي / وقّف</span></button>
+        <button id="brow">رفع الحواجب<span>لورا</span></button>
+      </div>
+    </section>
   </div>
+  <div class="field"></div>
 </main>
 <script>
 {
@@ -83,11 +108,12 @@ const SKY=['#3a6cad','#6f9ad0','#a9c7e6','#cfe0f0','#e6eef6','#f3dbc9'].map(hex)
 const SEA=['#244f87','#3a6fae','#5b8fca','#9cc3e6','#2e5f9c'];
 const GRASS=['#3d7a2c','#5a9a3c','#76b24a','#2f6224','#8cc25a'];
 const skyCol=t=>{t=Math.max(0,Math.min(.999,t))*(SKY.length-1);const i=t|0;return mix(SKY[i],SKY[i+1],t-i)};
-const horizon=()=>H*.74;
+let HZ=1,K=1; // horizon line, sky scale
+const horizon=()=>HZ;
 let A={l:0,r:1,t:0,b:1},S=1,GT=1; // car field bounds, car scale, grass top
 
 function field(x,y,t){
-  const nx=x/W,ny=y/H;
+  const nx=x/W,ny=y/K;
   const a=.55*Math.sin(nx*5+ny*3+t*.25)+.3*Math.sin(ny*13-nx*4-t*.35);
   let vx=Math.cos(a),vy=Math.sin(a)*.7;
   for(const [sx,sy,R,s] of SW){
@@ -102,14 +128,16 @@ function paint(){
   W=Math.max(r.width,1);H=Math.max(r.height,1);D=Math.min(window.devicePixelRatio||1,2);
   for(const c of [cv,base]){c.width=W*D|0;c.height=H*D|0}
   g.setTransform(D,0,0,D,0,0);b.setTransform(D,0,0,D,0,0);
-  const m=Math.min(W,H),hz=horizon();
-  SW=[[W*.5,H*.19,m*.45,1.3],[W*.9,H*.47,m*.26,.8],[W*.08,H*.5,m*.24,-.7]];
+  const top=q=>document.querySelector(q).getBoundingClientRect(),hd=top('#head'),wv=top('.eeg');
+  GT=hd.top-r.top+hd.height*.42;HZ=GT-64;K=HZ/.74;
+  const m=Math.min(W,K),hz=HZ;
+  SW=[[W*.5,wv.top-r.top+wv.height/2,m*.45,1.3],[W*.9,K*.42,m*.26,.8],[W*.08,K*.5,m*.24,-.7]];
 
   const gr=b.createLinearGradient(0,0,0,hz);
   SKY.forEach((c,i)=>gr.addColorStop(i/(SKY.length-1),rgb(c)));
   b.fillStyle=gr;b.fillRect(0,0,W,hz+4);
   b.lineCap='round';
-  const n=Math.min(26000,W*H/42|0);
+  const n=Math.min(30000,W*hz/42|0);
   for(let i=0;i<n;i++){
     let x=Math.random()*W,y=Math.random()*hz;
     let c=skyCol(y/hz+(Math.random()-.5)*.12);const j=(Math.random()-.5)*46;c=c.map(v=>v+j);
@@ -127,11 +155,10 @@ function paint(){
     b.beginPath();b.moveTo(x,y);b.lineTo(x+l,y+(Math.random()-.5)*1.5);b.stroke();
   }
 
-  // flat meadow below the card, where the car drives
-  const cr=document.querySelector('.card').getBoundingClientRect();
-  S=Math.max(.85,Math.min(1.3,W/420));
-  A={l:16,r:W-16,t:cr.bottom-r.top+16,b:H-12};
-  GT=Math.max(hz+14,Math.min(H*.84,A.t-24));
+  // flat meadow: he stands on it and the car drives below him
+  const fl=top('.field');
+  S=Math.max(1.55,Math.min(1.9,W/300));
+  A={l:4,r:W-4,t:fl.top-r.top+4,b:H-4};
   b.fillStyle='#4f8d38';b.fillRect(0,GT,W,H-GT);
   const area=W*(H-GT);
   for(let i=0;i<area/7;i++){
@@ -147,6 +174,7 @@ function paint(){
   b.strokeStyle='rgba(214,236,160,.6)';b.lineWidth=2;b.beginPath();b.moveTo(0,GT);b.lineTo(W,GT);b.stroke();
   // keep the car inside the field after a resize
   if(!C.x||C.x<A.l||C.x>A.r||C.y<A.t||C.y>A.b){C.x=W*.3;C.y=(A.t+A.b)/2;C.trail=[]}
+  if(C.trail.length&&C.w!==W)C.trail=[];C.w=W;
 
   parts=Array.from({length:still?0:Math.min(1100,W*H/900|0)},spawn);
   draw(0);
@@ -171,81 +199,225 @@ function draw(t){
   car(t);
 }
 
-// car seen from above: a = heading (radians, screen coords, clockwise = right turn)
-const C={x:0,y:0,a:0,ta:0,back:0,sig:0,sigT:0,last:0,dist:0,trail:[]};
-const rr=(x,y,w,h,r)=>{g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()};
+// the project's real car node seen from above: clear acrylic chassis, two big tyres, yellow motors,
+// AA battery pack at the back, breadboards and ESP32 at the front. a = heading, clockwise = right turn
+const C={x:0,y:0,a:0,ta:0,mode:still?'stop':'fwd',wall:false,last:0,dist:0,trail:[]};
+const box=(c,x,y,w,h,r)=>{g.fillStyle=c;g.beginPath();g.roundRect?g.roundRect(x,y,w,h,r):g.rect(x,y,w,h);g.fill()};
+const near=(a,ref)=>a+Math.round((ref-a)/(2*Math.PI))*2*Math.PI;
+const WIRES=[['#d3202c',[-14,-6,-20,-26,2,-22,8,-9]],['#d3202c',[4,10,-4,27,20,26,22,10]],['#f08a1c',[6,-7,16,-14,16,8,24,6]],['#12936f',[6,-9,30,-20,28,6,14,7]],['#2358b8',[-4,-9,6,-20,26,-10,20,5]],['#2b2b2b',[-7,4,0,18,-2,-14,5,-6]]];
 function car(t){
   const dt=Math.min(.05,Math.max(0,t-C.last));C.last=t;
-  // steer smoothly toward the target heading
-  const diff=C.ta-C.a;C.a+=Math.sign(diff)*Math.min(Math.abs(diff),2.4*dt);
-  const v=40*S*(C.back>0?-1:1);C.back-=dt;C.sigT-=dt;
-  let nx=C.x+Math.cos(C.a)*v*dt,ny=C.y+Math.sin(C.a)*v*dt;
-  const m=20*S;
-  if(nx<A.l+m||nx>A.r-m){C.a=Math.PI-C.a;C.ta=Math.PI-C.ta;nx=C.x}
-  if(ny<A.t+m||ny>A.b-m){C.a=-C.a;C.ta=-C.ta;ny=C.y}
-  C.dist+=Math.hypot(nx-C.x,ny-C.y);C.x=nx;C.y=ny;
-  if(C.dist>4){C.dist=0;C.trail.push([C.x,C.y,C.a]);if(C.trail.length>160)C.trail.shift()}
+  // the two wheels turn the car on the spot: 90 degrees in about 500 ms
+  const diff=C.ta-C.a,turning=Math.abs(diff)>.001;
+  if(turning)C.a+=Math.sign(diff)*Math.min(Math.abs(diff),Math.PI*dt);
+  else{
+    C.wall=false;
+    const v=C.mode==='stop'?0:46*S*(C.mode==='back'?-1:1);
+    const nx=C.x+Math.cos(C.a)*v*dt,ny=C.y+Math.sin(C.a)*v*dt,m=30*S;
+    const hx=(nx<A.l+m&&nx<C.x)||(nx>A.r-m&&nx>C.x),hy=(ny<A.t+m&&ny<C.y)||(ny>A.b-m&&ny>C.y);
+    if(hx||hy){ // edge of the field: turn away from it
+      let a=C.a;if(hx)a=Math.PI-a;if(hy)a=-a;C.ta=near(a,C.a);C.wall=true;
+    }else{C.dist+=Math.hypot(nx-C.x,ny-C.y);C.x=nx;C.y=ny}
+  }
+  if(C.dist>4){C.dist=0;C.trail.push([C.x,C.y,C.a]);if(C.trail.length>170)C.trail.shift()}
 
   // tyre tracks show every turn
-  g.lineWidth=2.6*S;g.lineCap='round';
-  for(const o of [-8,8]){
+  g.lineWidth=5*S;g.lineCap='butt';g.lineJoin='round';g.strokeStyle='rgba(28,48,14,.5)';
+  for(const o of [-18,18]){
     g.beginPath();
-    C.trail.forEach(([x,y,a],i)=>{const px=x+Math.cos(a+Math.PI/2)*o*S,py=y+Math.sin(a+Math.PI/2)*o*S;i?g.lineTo(px,py):g.moveTo(px,py)});
-    g.strokeStyle='rgba(28,48,14,.65)';g.stroke();
+    C.trail.forEach(([x,y,a],i)=>{const px=x-Math.sin(a)*o*S,py=y+Math.cos(a)*o*S;i?g.lineTo(px,py):g.moveTo(px,py)});
+    g.stroke();
   }
 
   g.save();g.translate(C.x,C.y);g.rotate(C.a);g.scale(S,S);
-  g.fillStyle='rgba(15,40,15,.3)';rr(-17,-8,42,24,7);
-  g.fillStyle='#1b2433';
-  for(const wx of [-11,11])for(const wy of [-12.5,12.5]){g.save();g.translate(wx,wy);if(wx>0)g.rotate((C.ta-C.a)*.6);g.fillRect(-5,-2.6,10,5.2);g.restore()}
-  g.fillStyle='#c8312c';rr(-20,-10,40,20,7);
-  g.fillStyle='rgba(255,255,255,.2)';rr(-18,-9,36,5,3);
-  g.fillStyle='#cfe4f5';
-  g.beginPath();g.moveTo(4,-8);g.lineTo(11,-7);g.lineTo(11,7);g.lineTo(4,8);g.fill();
-  g.beginPath();g.moveTo(-15,-7);g.lineTo(-10,-8);g.lineTo(-10,8);g.lineTo(-15,7);g.fill();
-  g.fillStyle='#a82724';rr(-10,-8,14,16,3);
-  g.fillStyle='#ffe9a8';for(const hy of [-6,6]){g.beginPath();g.arc(19,hy,2,0,Math.PI*2);g.fill()}
-  if(C.back>0){g.fillStyle='#ffffff';for(const hy of [-6,6]){g.beginPath();g.arc(-20,hy,2,0,Math.PI*2);g.fill()}}
-  if(C.sigT>0&&(t*6|0)%2){g.fillStyle='#ffb020';for(const hx of [17,-17]){g.beginPath();g.arc(hx,C.sig*9.5,2.8,0,Math.PI*2);g.fill()}}
+  box('rgba(12,34,10,.32)',-26,-20,58,46,10);
+  // clear chassis with the two fins at the front
+  g.fillStyle='rgba(232,241,248,.78)';g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=1;
+  g.beginPath();g.moveTo(-26,-11);g.quadraticCurveTo(-31,0,-26,11);g.lineTo(-4,13);g.lineTo(16,13);g.lineTo(17,21);g.quadraticCurveTo(26,20,29,10);
+  g.quadraticCurveTo(31,0,29,-10);g.quadraticCurveTo(26,-20,17,-21);g.lineTo(16,-13);g.lineTo(-4,-13);g.closePath();g.fill();g.stroke();
+  g.fillStyle='#a9b4bd';g.beginPath();g.arc(-24.5,0,3.6,0,7);g.fill();
+  for(const k of [-1,1]){
+    box('#8d969c',-9,k*10.5-2.7,5,5.4,1);box('#f7c80e',-5,k*10.5-3,9,6,1);
+    box('#f7c80e',0,k*14.6-1.6,10,3.2,1);
+    // tyre, tread rolls with the distance driven
+    const y=k*18.6-4.3;box('#17181b',-4.5,y,19,8.6,3);
+    g.strokeStyle='#4b4f55';g.lineWidth=.9;g.beginPath();
+    const roll=C.mode==='stop'&&!turning?0:(t*14*(C.mode==='back'?-1:1)*(turning?Math.sign(diff)*-k:1)%3.2+3.2)%3.2;
+    for(let x=-3.4+roll;x<13.6;x+=3.2){g.moveTo(x,y+.8);g.lineTo(x+.9,y+4.3);g.lineTo(x,y+7.8)}
+    g.stroke();
+  }
+  // four AA batteries
+  box('#101114',-22.5,-8.6,17,17.2,1.6);
+  for(let i=0;i<4;i++){const y=-7.9+i*4;box('#2b2c31',-21,y,14,3.5,1);box('#f2641b',-17+i,y,2.4,3.5,0);box('#f6d021',-14+i,y,1.3,3.5,0);box('#c9ccd0',-7.4,y+.9,1,1.7,0)}
+  // breadboards
+  box('#f3ead0',2,-14,26,13.4,1);box('#f3ead0',2,.4,26,11.6,1);
+  g.fillStyle='#8d8570';for(let x=4;x<27;x+=2.2)for(const y of [-10,-8,-5.4,-3.4,2.6,4.6,7.6,9.6])g.fillRect(x,y,.8,.8);
+  box('#d3202c',3,-11.6,24,.6,0);box('#2358b8',3,-13.2,24,.6,0);
+  box('#17181b',5,-7.6,6,2.6,.4); // L293D
+  box('#16181d',10,-1.6,17.5,8.4,1);box('#b9bcc0',12,-.2,6.4,5.6,.5);box('#d5d8db',26,1,2.6,3.2,.4); // ESP32
+  g.lineWidth=1.1;g.lineCap='round';
+  for(const [c,p] of WIRES){g.strokeStyle=c;g.beginPath();g.moveTo(p[0],p[1]);g.bezierCurveTo(p[2],p[3],p[4],p[5],p[6],p[7]);g.stroke()}
+  if((t*2|0)%2||C.mode!=='stop'){g.fillStyle='#4db5ff';g.beginPath();g.arc(21.5,5.4,.9,0,7);g.fill()}
   g.restore();
 
-  // brain signal reaching the car
-  g.lineWidth=1.8;
-  for(let q=0;q<3;q++){
-    const ph=((t*.9+q/3)%1);g.strokeStyle=`rgba(255,255,255,${.9*(1-ph)})`;
-    g.beginPath();g.arc(C.x,C.y-18*S,5+ph*14,-Math.PI*.8,-Math.PI*.2);g.stroke();
+  // ESP-NOW signal reaching the car
+  if(!still){
+    g.lineWidth=1.8;
+    for(let q=0;q<3;q++){
+      const ph=((t*.9+q/3)%1);g.strokeStyle=`rgba(255,255,255,${.9*(1-ph)})`;
+      g.beginPath();g.arc(C.x,C.y-24*S,5+ph*14,-Math.PI*.8,-Math.PI*.2);g.stroke();
+    }
   }
 }
 
+// ---- the painted head: flat shapes first, then re-painted with brush strokes that follow the face ----
+const hc=document.getElementById('head'),h=hc.getContext('2d'),HK=3;
+hc.width=200*HK;hc.height=240*HK;
+const portrait=document.createElement('canvas');portrait.width=hc.width;portrait.height=hc.height;
+function paintHead(){
+  const m=document.createElement('canvas');m.width=200;m.height=240;
+  const q=m.getContext('2d',{willReadFrequently:true});
+  const F=(c,d)=>{q.fillStyle=c;q.fill(new Path2D(d))};
+  F('#3d7f92','M6 240C8 205 34 194 74 180L126 180C166 194 192 205 194 240Z');
+  F('#2a5870','M74 180L58 196L92 240L72 240L44 194ZM126 180L142 196L108 240L128 240L156 194Z');
+  F('#c48b52','M76 146H124V186L100 214L76 186Z');
+  F('#d9dcc4','M76 184L100 214L124 184L128 194L104 240H96L72 194Z');
+  F('#d3905a','M52 96C38 88 36 122 53 130ZM148 96C162 88 164 122 147 130Z');
+  F('#b85a20','M50 112C36 74 46 34 84 24C118 14 158 30 160 72C160 90 154 104 150 112Z');
+  F('#e8ba7c','M56 100C54 70 66 52 84 50C104 46 132 50 142 68C147 82 146 110 141 130C134 158 116 170 100 170C82 170 66 156 60 130Z');
+  F('#f5dba2','M66 88C66 68 78 58 96 58C104 60 100 80 92 88C84 94 72 96 66 88ZM66 116C74 110 88 116 86 128C78 136 68 130 66 116Z');
+  F('#c98f58','M126 62C142 70 146 100 140 132C134 126 130 110 130 96C130 82 122 70 126 62Z');
+  F('#a8ab70','M132 104C140 108 140 122 134 130C126 126 124 112 132 104ZM70 60C64 66 60 78 60 88C66 82 70 72 70 60Z');
+  F('#c4622a','M53 112C60 134 66 134 76 133C88 128 112 128 124 133C134 134 140 134 147 112C152 150 132 194 100 196C68 194 48 150 53 112Z');
+  F('#a84a1b','M70 146C80 132 94 133 100 138C106 133 120 132 130 146C118 146 108 146 100 147C92 146 82 146 70 146Z');
+  F('#b04c44','M86 149C94 146 106 146 114 149C106 156 94 156 86 149Z');
+  const px=q.getImageData(0,0,200,240).data,p=portrait.getContext('2d');
+  p.setTransform(HK,0,0,HK,0,0);p.drawImage(m,0,0);p.lineCap='round';
+  // dark blue contour, as in his portraits
+  p.strokeStyle='rgba(28,48,92,.75)';p.lineWidth=2.4;
+  for(const d of ['M7 238C10 206 34 195 74 181','M193 238C190 206 166 195 126 181','M53 112C48 150 68 194 100 196C132 194 152 150 147 112'])p.stroke(new Path2D(d));
+  for(let i=0;i<9000;i++){
+    let x=Math.random()*200,y=Math.random()*240;const o=((y|0)*200+(x|0))*4;
+    if(px[o+3]<200)continue;
+    const c=[px[o],px[o+1],px[o+2]],coat=c[2]>c[0],hair=c[0]-c[1]>70,j=(Math.random()-.5)*(hair||coat?70:38);
+    const w=hair&&Math.random()<.16?[240,160,60]:coat&&Math.random()<.14?[150,205,205]:c;
+    p.strokeStyle=rgb(w.map(v=>Math.max(0,Math.min(255,v+j))),.88);
+    p.lineWidth=1+Math.random()*1.5;p.beginPath();p.moveTo(x,y);
+    for(let k=0;k<(coat?5:3);k++){
+      const rad=Math.atan2(y-104,x-100);
+      const a=coat?Math.sin(x*.05)*1.1+Math.cos(y*.07+x*.03)*1.3:hair?(y>112?rad+.25*Math.sin(x*.3):rad+Math.PI/2+.5):rad+Math.PI/2;
+      x+=Math.cos(a)*2.4;y+=Math.sin(a)*2.4;p.lineTo(x,y);
+    }
+    p.stroke();
+  }
+  // nose
+  p.strokeStyle='#a9683a';p.lineWidth=2.2;p.stroke(new Path2D('M97 98C95 112 90 122 90 127C94 132 104 132 109 127'));
+  p.strokeStyle='#fbe9bd';p.lineWidth=2;p.stroke(new Path2D('M101 96C101 108 100 116 100 123'));
+  // electrodes: forehead, behind the ear, back of the head, with their wires
+  p.lineWidth=2.2;
+  for(const [c,d] of [['#f4f4f0','M112 66C140 34 176 60 199 150'],['#6b4630','M158 124C176 128 186 142 199 158'],['#20232a','M150 44C178 54 188 110 199 142']]){
+    p.strokeStyle=c;p.stroke(new Path2D(d))}
+  for(const [x,y] of [[112,66],[157,123],[150,44]]){
+    p.fillStyle='#f7f7f2';p.beginPath();p.arc(x,y,6,0,7);p.fill();p.strokeStyle='#8a9096';p.lineWidth=1.2;p.stroke();
+    p.fillStyle='#b8bec4';p.beginPath();p.arc(x,y,2.6,0,7);p.fill()}
+}
+const E={ev:[],hold:false,nextAuto:4};  // ev: {t,k:'blink'|'long'|'brow'|'auto'}
+const now=()=>performance.now()/1000;
+const bump=(u,d)=>u>0&&u<d?Math.sin(Math.PI*u/d):0;
+function face(t){
+  E.ev=E.ev.filter(e=>t-e.t<4);
+  if(!still&&t>E.nextAuto){E.ev.push({t,k:'auto'});E.nextAuto=t+4+Math.random()*4} // a natural single blink: ignored by the system
+  let lid=E.hold?1:0,brow=0;
+  for(const e of E.ev){const u=t-e.t;
+    if(e.k==='blink'||e.k==='auto')lid=Math.max(lid,Math.min(1,1.6*bump(u,.24)));
+    if(e.k==='long')lid=Math.max(lid,Math.min(1,5*bump(u,.75)));
+    if(e.k==='brow')brow=Math.max(brow,Math.min(1,2*bump(u,.9)))}
+  h.setTransform(1,0,0,1,0,0);h.clearRect(0,0,hc.width,hc.height);h.drawImage(portrait,0,0);
+  h.setTransform(HK,0,0,HK,0,0);h.lineCap='round';
+  // he watches the car
+  const f=hc.getBoundingClientRect(),s0=scene.getBoundingClientRect();
+  const dx=C.x-(f.left-s0.left+f.width/2),dy=C.y-(f.top-s0.top+f.height*.43),dd=Math.hypot(dx,dy)||1;
+  for(const x of [79,121]){
+    const y=104,al=new Path2D(`M${x-14} ${y+1}C${x-7} ${y-9} ${x+7} ${y-9} ${x+14} ${y+1}C${x+6} ${y+8} ${x-6} ${y+8} ${x-14} ${y+1}Z`);
+    h.save();h.clip(al);
+    h.fillStyle='#e6ebd2';h.fillRect(x-15,y-10,30,20);
+    const ix=x+dx/dd*4.5,iy=y+dy/dd*2.4;
+    h.fillStyle='#2f8378';h.beginPath();h.arc(ix,iy,5.6,0,7);h.fill();
+    h.fillStyle='#14232e';h.beginPath();h.arc(ix,iy,2.6,0,7);h.fill();
+    h.fillStyle='#fff';h.fillRect(ix-2.6,iy-2.8,1.7,1.7);
+    if(lid>0){h.fillStyle='#d79c62';h.fillRect(x-15,y-9,30,18*lid)}
+    h.restore();
+    h.strokeStyle='#5b2a14';h.lineWidth=2;h.beginPath();
+    h.moveTo(x-14,y+1);h.quadraticCurveTo(x,y-12+18*lid,x+14,y+1);h.stroke();
+    h.strokeStyle='rgba(150,88,50,.7)';h.lineWidth=1.3;h.beginPath();h.moveTo(x-10,y+10);h.quadraticCurveTo(x,y+14,x+11,y+9);h.stroke();
+    const k=x<100?-1:1,by=y-14-10*brow;
+    for(let i=0;i<9;i++){const u=i/8,bx=x-k*13+k*27*u,yy=by-5*Math.sin(Math.PI*u*.8)+3*u;
+      h.strokeStyle=i%2?'#5f260c':'#8c3d14';h.lineWidth=2.6;h.beginPath();h.moveTo(bx,yy+2);h.lineTo(bx+k*4.5,yy-1.5);h.stroke()}
+  }
+  if(brow>.1){h.strokeStyle=`rgba(150,90,50,${brow*.8})`;h.lineWidth=1.5;for(const y of [70,76]){h.beginPath();h.moveTo(80,y);h.quadraticCurveTo(98,y-5,120,y);h.stroke()}}
+}
+
+// what the electrodes pick up at time u
+function signal(u){
+  let v=.07*Math.sin(u*31)+.05*Math.sin(u*73+1);
+  for(const e of E.ev){const d=u-e.t;
+    if(e.k==='blink')v+=bump(d,.26)-.35*bump(d-.26,.3);
+    else if(e.k==='auto')v+=.5*bump(d,.26);
+    else if(e.k==='long')v+=Math.min(1,3*bump(d,.8))-.4*bump(d-.8,.5);
+    else v+=.45*bump(d,.5)*(1+.5*Math.sin(d*60))}
+  return v;
+}
+const trace=document.getElementById('trace');
 function eeg(t){
   let d='';
-  for(let y=0;y<=160;y+=2){
-    const env=Math.sin(Math.PI*y/160);
-    let v=4*Math.sin(y*.31-t*5)+2.4*Math.sin(y*.83+t*7);
-    for(const s of blinks){const u=(t-s)*140;v+=22*Math.exp(-(((y-u)/3.2)**2))-10*Math.exp(-(((y-u-7)/2.6)**2))}
-    d+=(y?'L':'M')+(32+v*env).toFixed(1)+' '+y;
-  }
-  wave.setAttribute('d',d);
+  for(let y=0;y<=160;y+=2)d+=(y?'L':'M')+(32+Math.sin(Math.PI*y/160)*(4*Math.sin(y*.31-t*5)+2.4*Math.sin(y*.83+t*7))).toFixed(1)+' '+y;
+  if(!still||!wave.hasAttribute('d'))wave.setAttribute('d',d);
+  d='';
+  for(let x=0;x<=150;x++)d+=(x?'L':'M')+x+' '+(32-26*signal(t-(150-x)/50)).toFixed(1);
+  trace.setAttribute('d',d);
 }
 
-// blink → command, grouped in a 0.8 s window like NeuroDrive's FSM
-let blinks=[],taps=0,tapTimer=0;
-const cmd=document.getElementById('cmd');
-const NAMES=['','يمين','يسار','لورا'];
-scene.addEventListener('pointerdown',e=>{
-  if(e.target.closest('.card'))return;
-  const now=performance.now()/1000;
-  blinks=blinks.filter(s=>now-s<2);blinks.push(now);taps++;
-  clearTimeout(tapTimer);
-  tapTimer=setTimeout(()=>{
-    const n=Math.min(taps,3);taps=0;
-    if(n<3){const side=n===1?1:-1;C.ta+=side*Math.PI/2;C.sig=side;C.sigT=1.2;C.back=0}
-    else C.back=1.8;
-    cmd.textContent='الأمر: '+NAMES[n];
-  },800);
+// gesture -> command: the same FSM as the report (Table 4.3)
+const l1=document.getElementById('l1'),l2=document.getElementById('l2'),cmd=document.getElementById('cmd');
+const NAME={fwd:'FORWARD',stop:'STOP',back:'BACKWARD'};
+let count=0,groupTimer=0,lock=0,busy=false;
+function show(en,ar){l1.textContent='Car: '+NAME[C.mode];l2.textContent=en;cmd.textContent=ar}
+function turn(side){
+  C.ta=(C.wall?C.a:C.ta)+side*Math.PI/2;
+  if(C.mode==='stop')C.mode='fwd'; // a stopped car drives on after the turn
+  show(side>0?'Cmd: RIGHT':'Cmd: LEFT',side>0?'رمشتين: لفّت يمين':'ثلاث رمشات: لفّت يسار');
+}
+function blink(){
+  E.ev.push({t:now(),k:'blink'});
+  if(now()<lock)return;
+  count++;clearTimeout(groupTimer);
+  groupTimer=setTimeout(()=>{const n=count;count=0;
+    if(n===1)show('1 blink: ignored','رمشة وحدة طبيعية، ما بتنحسب');else turn(n===2?1:-1)},1100);
+}
+function strong(k){
+  if(k==='brow'||!E.hold)E.ev.push({t:now(),k});
+  if(now()<lock)return;
+  lock=now()+1.5;count=0;clearTimeout(groupTimer);
+  if(k==='brow'){C.mode='back';show('Cmd: BACKWARD','رفع الحواجب: راجعة لورا')}
+  else{C.mode=C.mode==='stop'?'fwd':'stop';show('Cmd: '+NAME[C.mode],C.mode==='stop'?'تغميض طويل: وقفت':'تغميض طويل: مشت لقدّام')}
+}
+const DO={two:()=>[0,320].forEach(d=>setTimeout(blink,d)),three:()=>[0,320,640].forEach(d=>setTimeout(blink,d)),long:()=>strong('long'),brow:()=>strong('brow')};
+document.getElementById('keys').addEventListener('click',e=>{
+  const k=e.target.closest('button');if(!k||busy)return;
+  busy=true;setTimeout(()=>busy=false,k.id==='three'?1000:700);DO[k.id]();
 });
+// or use his face directly: tap = blink, hold = eyes closed, tap the forehead = eyebrows
+let holdTimer=0,down=false;
+hc.addEventListener('pointerdown',e=>{
+  const r=hc.getBoundingClientRect();
+  if((e.clientY-r.top)/r.height<.36){strong('brow');return}
+  down=true;holdTimer=setTimeout(()=>{down=false;E.ev.push({t:now(),k:'long'});E.hold=true;strong('long')},450);
+});
+const release=ok=>{clearTimeout(holdTimer);if(down&&ok)blink();down=false;E.hold=false};
+addEventListener('pointerup',()=>release(true));addEventListener('pointercancel',()=>release(false));
+hc.addEventListener('contextmenu',e=>e.preventDefault());
 
-function loop(ms){const t=ms/1000;draw(t);eeg(t);requestAnimationFrame(loop)}
+function loop(ms){const t=ms/1000;draw(t);eeg(t);face(t);requestAnimationFrame(loop)}
 
 const nf=new Intl.NumberFormat('ar-u-nu-arab');
 const target=new Date('2027-01-20T12:00:00+02:00') /* Palestine time, for guests abroad too */;
@@ -260,8 +432,8 @@ tick();setInterval(tick,1000);
 let timer=0;
 const ro=new ResizeObserver(()=>{clearTimeout(timer);timer=setTimeout(paint,150)});
 ro.observe(scene);
-paint();eeg(0);
-if(!still)requestAnimationFrame(loop);
+if(still)show('Close eyes = GO','السيارة واقفة');
+paintHead();paint();requestAnimationFrame(loop);
 }
 </script>
 </body>

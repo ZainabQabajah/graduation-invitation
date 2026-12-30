@@ -5,14 +5,15 @@
 An animated graduation invitation: a painted, swirling sky drawn on canvas, Arabic calligraphy, a countdown, and a small playable demo of **NeuroDrive**, my EEG-based brain-controlled car graduation project.
 
 ## Try NeuroDrive in the page
-Tap the sky to "blink". Blinks are grouped in a 0.8 s window, like the project's finite state machine:
+A head painted in the style of Van Gogh wears the electrodes and drives a drawing of our car. Use the buttons, or his face: tap the eyes to blink, hold to keep them closed, tap the forehead to raise the eyebrows. The commands follow the project's finite state machine (blinks are grouped in a 1.1 s window):
 
-| Blinks | Command |
+| Gesture | Command |
 |---|---|
-| 1 | Turn right |
-| 2 | Turn left |
-| 3 | Backward |
-| none | Keep going forward |
+| 1 blink | Ignored (natural blink) |
+| 2 blinks | Turn right |
+| 3 blinks | Turn left |
+| Long eye closure | Forward / stop |
+| Eyebrow raise | Backward |
 
 ## Run it
 It is one HTML file with no build step: open `index.html` in a browser.
